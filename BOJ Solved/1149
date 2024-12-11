@@ -1,5 +1,5 @@
 #include <iostream>
-using namespace std;
+using namespace std; 
 
 void cacCost(int** cost, int row, int col, int temp){
     if(row==0) {cost[row][col] = temp; return;}

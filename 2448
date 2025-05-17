@@ -7,7 +7,6 @@ void solve(int n){
     int i = n/2;
     if(n/2<3) i = 0;
 
-    cout<<"n : "<< n<<endl;
     for(i; i<n; i++){
         if(i%3==0){
             for(int ii = 0; ii<2*n-1; ii++) {
@@ -32,8 +31,35 @@ void solve(int n){
     }
 }
 
+void star(int r, int c, int n){
+    if(n>3){
+        if(r<n/2&&c>n/2&&c>n/2)
+            star(r-n/2, c-n/2, n/2);
+        else if(r>n/2) {
+            star(r, c, n/2);
+            star(r-n, c-n, n/2);
+        }
+        else cout<<"_";
+    }
+    if(r==0)
+        if(c==n-1) cout<<"*";
+        else cout<<" ";
+    else if(r==1)
+        if(c%2==1) cout<<"*";
+        else cout<<" ";
+    else if(r==2)
+        cout<<"*";
+}
+
 int main(){
     int n;
     cin>>n;
-    solve(n);
+    for(int i = 0; i<n; i++){
+        for(int ii = 0; ii<2*n-1; ii++){
+            star(i, ii, n);
+        }
+        cout<<endl;
+    }
 }
+
+//if((r%(n/2)==0)&&(c==n-r-1||c==n+r-1)) cout<<"*"; 6을 기준으로 햇을 때 0과 3번줄

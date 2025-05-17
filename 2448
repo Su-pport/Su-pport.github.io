@@ -1,0 +1,39 @@
+#include <iostream>
+using namespace std;
+
+void solve(int n){
+    if(n>3) solve(n/2);
+    //n이 3 이상일 때 n/2번만 반복
+    int i = n/2;
+    if(n/2<3) i = 0;
+
+    cout<<"n : "<< n<<endl;
+    for(i; i<n; i++){
+        if(i%3==0){
+            for(int ii = 0; ii<2*n-1; ii++) {
+                if(ii%6==n/3) //2 8 
+                    cout<<"*";
+                else
+                    cout<<" ";
+            }
+        }
+        else if(i%3==1){
+            for(int ii = 0; ii<2*n-1; ii++){
+                if(ii%2==0) cout<<" ";
+                else cout<<"*";
+            }
+        }
+        else if(i%3==2){
+            for(int ii = 0; ii<2*n-1; ii++){
+                cout<<"*";
+            }
+        }
+        cout<<" "<<endl;
+    }
+}
+
+int main(){
+    int n;
+    cin>>n;
+    solve(n);
+}

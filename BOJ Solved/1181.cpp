@@ -24,24 +24,19 @@ int main(){
         cin>>words[i];
     }
     resort(words, n);
-
+    
     int start = 0;
     int end = 1;
-    while(end!=n){
+    while(end<n){
         if(words[start].size()!=words[end].size()){
-          //cout<<"+++"<<endl;
             start++;
             end++;
         }
         else if(words[start].size()==words[end].size()){
             while(words[start].size()==words[end].size()) {
                     end++;
-                }
-            end--;
-            cout<<"before sort "<<*(words+start)<<endl;
+            }
             sort(words+start, words+end);
-            cout<<"after sort "<<words[1]<<endl;
-          cout<<"start : "<<start<<"end: "<<end<<endl;
             start = end;
             end++;
         }

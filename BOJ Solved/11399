@@ -1,0 +1,25 @@
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main(){
+    int n;
+    cin>>n;
+    int* min = new int[n];
+
+    for(int i = 0; i<n; i++){
+        cin>>min[i];
+    }
+    
+    sort(min, min+n);
+    int ans=0;
+    for(int i = 1; i<n; i++){
+        min[i] = min[i]+min[i-1];
+    }
+    for(int i = 0; i<n; i++){
+        ans += min[i];
+    }
+    
+    cout<<ans;
+    
+}

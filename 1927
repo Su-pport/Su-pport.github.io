@@ -1,0 +1,78 @@
+#include <iostream>
+using namespace std;
+
+class node {
+public:
+    long long element = 0;
+    node* left = NULL;
+    node* right = NULL;
+    bool empty(){
+        if(this->left==NULL&&this->right==NULL) return true;
+        else return false;
+    };
+    void insert(long long x){
+        if(this->element==0)
+            this->element = x;
+        else if(left == NULL){
+            node tmp;
+            tmp.element = x;
+            this->left = &tmp;
+            tmp = upHeap(tmp);
+        }
+        else if(right==NULL){
+            node tmp;
+            tmp.element = x;
+            this->right = &tmp;
+            tmp = upHeap(tmp);
+        }
+        else if(this->left->empty())
+            this->left->insert(x);
+        else
+            this->right->insert(x);
+    };
+    void pop(){
+        if(this->element==0){
+            cout<<"0"<<"\n";
+            return;
+        }
+        cout<<this->element<<"\n";
+        node *p = this;
+        while(p->right!=NULL)
+            p = p->right;
+        cout<<"!!: "<<p->element<<endl;
+        this->element = p->element;
+    };
+    node upHeap(node tmp){
+          if(tmp.element<this->element){
+              long long temp;
+              temp = tmp.element;
+              tmp.element = this->element;
+              this->element = temp;
+              cout<<"이상 무"<<tmp.element<<endl;
+              return tmp;
+          }
+        return tmp;
+    };
+};
+
+int main(){
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    cout.tie(NULL);
+    
+    int n;
+    cin>>n;
+
+    node root;
+    long long tmp;
+    for(int i = 0; i<n; i++){
+        cin>>tmp;
+        if(tmp!=0)
+            root.insert(tmp);
+        else
+            root.pop();
+    }
+
+    cout<<root.element<<endl;
+    cout<<root.left->element<<" :: "<<root.right->element<<endl;
+}

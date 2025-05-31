@@ -11,19 +11,19 @@ public:
         else return false;
     };
     void insert(long long x){
+        node* p = new node;
+        p->element = x;
+        //cout<<"P : "<<p->element<<endl;
         if(this->element==0)
             this->element = x;
         else if(left == NULL){
-            node tmp;
-            tmp.element = x;
-            this->left = &tmp;
-            tmp = upHeap(tmp);
+            this->left = p;
+            upHeap(p);
+            //cout<<"upHeap : "<<this->left->element<<endl;
         }
         else if(right==NULL){
-            node tmp;
-            tmp.element = x;
-            this->right = &tmp;
-            tmp = upHeap(tmp);
+            this->right = p;
+            upHeap(p);
         }
         else if(this->left->empty())
             this->left->insert(x);
@@ -37,18 +37,36 @@ public:
         }
         cout<<this->element<<"\n";
         node *p = this;
-        while(p->right!=NULL)
+        node *before = p;
+        int cnt = 0;
+        while(p->right!=NULL){
+            before = p;
             p = p->right;
-        cout<<"!!: "<<p->element<<endl;
+            cnt++;
+        }
+        if(before->right!=NULL)
+            delete before->right;
+        else if(before->left!=NULL){
+            p = before -> left;
+            before->lfe
+        }
+        //cout<<"!!: "<<p->element<<endl;
         this->element = p->element;
+        if(!(this->left==NULL&&this->right==NULL)){
+            if(this->left->element<this->right->element)
+                upHeap(this->left);
+            else upHeap(this->right);
+        }
+        else upHeap(this->left);
+            
     };
-    node upHeap(node tmp){
-          if(tmp.element<this->element){
+    node* upHeap(node* tmp){
+          if(tmp->element<this->element){
               long long temp;
-              temp = tmp.element;
-              tmp.element = this->element;
+              temp = tmp->element;
+              tmp->element = this->element;
               this->element = temp;
-              cout<<"이상 무"<<tmp.element<<endl;
+              //cout<<"tmp: "<<tmp->element<<"this : "<<this->element<<endl;
               return tmp;
           }
         return tmp;
@@ -65,6 +83,7 @@ int main(){
 
     node root;
     long long tmp;
+    
     for(int i = 0; i<n; i++){
         cin>>tmp;
         if(tmp!=0)
@@ -73,6 +92,6 @@ int main(){
             root.pop();
     }
 
-    cout<<root.element<<endl;
-    cout<<root.left->element<<" :: "<<root.right->element<<endl;
 }
+
+//pop 하다가 검색했는데 이렇게 안하네..

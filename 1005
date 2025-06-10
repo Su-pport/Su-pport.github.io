@@ -1,0 +1,68 @@
+#include <iostream>
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+int build[1050] = {-1, };
+int visited[1050] = {false, };
+int weight[1050] = {-1, };
+
+void init(int arr[]){
+    for(int i = 0; i<=1001; i++)
+        visited[i] = -1;
+}
+
+void search(vector<int> graph[], int v){
+    for(int next: graph[v]){
+        if(visited[next]==false){
+            visited[next]=true;
+            if(build[next]+weight[v]>weight[next])
+                weight[next] = build[next]+weight[v];
+            search(graph, next);
+            
+        }
+    }
+}
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    cout.tie(NULL);
+    
+    int t, n, k; // 테스트케이스, 노드 개수, 간선 개수
+    cin>>t;
+
+    for(int test = 0; test<t; test++){
+        cin>>n>>k;
+        init(visited);
+        init(build);
+        init(weight);
+        for(int i = 1; i<=n; i++){
+            cin>>build[i];
+            weight[i] = build[i];
+        }
+
+    vector<int> graph[1001];
+    int node1, node2;
+    for(int i = 1; i<=k; i++){
+        cin>>node1>>node2;
+        graph[node1].push_back(node2);
+        if(build[node2]+weight[node1]>weight[node2]){
+            //cout<<"node"<<node1<<": "<<weight[node1]<<" node"<<node2<<": "<<weight[node2]<<'\n';
+            weight[node2] = build[node2]+weight[node1];
+            init(visited);
+            search(graph, node1);
+            //cout<<"node"<<node1<<": "<<weight[node1]<<" node"<<node2<<": "<<weight[node2]<<'\n';
+
+        }
+            
+        
+    }
+    int target;
+    cin>>target;
+    cout<<weight[target]<<'\n';
+    }
+
+    
+    return 0;
+}

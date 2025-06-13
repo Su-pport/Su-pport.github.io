@@ -1,0 +1,44 @@
+#include <iostream>
+#include <vector>
+#include <limits>
+using namespace std;
+
+vector<int> graph[1001];
+int city[1001] = {};
+int bus[1000][1000] = {0,};
+
+void bf(int start){
+    bool set = true;
+    city[start] = 0;
+    while(set){
+        set = false;
+        for(int next: graph[start]){
+            if(city[next]>city[start]+bus[start][next]){
+                set = true;
+                city[next] = city[start]+bus[start][next];
+                bf(next);
+            }
+        }
+    }
+}
+
+int main() {
+    int n, m;
+    cin>>n>>m;
+    for(int i = 0; i<=n; i++)
+        city[i] = numeric_limits<int>::max();
+    
+    while(m--){
+        int node1, node2, cost;
+        cin>>node1>>node2>>cost;
+        graph[node1].push_back(node2);
+        graph[node2].push_back(node1);
+        bus[node1][node2] = cost;
+        bus[node2][node1] = cost;
+    }
+    int start, end;
+    cin>>start>>end;
+    bf(start);
+    cout<<city[end];
+    return 0;
+}

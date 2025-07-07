@@ -1,0 +1,70 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Queue{
+public:
+    int element[10001];
+    int start = 0;
+    int end = -1;
+    void push(int x){
+        element[++end] = x;
+    }
+    void pop(){
+        if(empty()){
+            cout<<"-1"<<'\n';
+        }
+        else{
+            cout<<element[start++]<<'\n';
+        }
+    }
+    void size(){
+        cout<<end-start+1<<'\n';
+    }
+    void front(){
+        if(empty()){
+            cout<<"-1"<<'\n';
+        }
+        else cout<<element[start]<<'\n';
+    }
+    void back(){
+        if(empty()){
+            cout<<"-1"<<'\n';
+        }
+        else cout<<element[end]<<'\n';
+    }
+    bool empty(){
+        if(end<start) return true;
+        else return false;
+    }
+};
+
+int main(){
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    cout.tie(NULL);
+    int n; cin>>n;
+    Queue q;
+    while(n--){
+        string op; cin>>op;
+        if(op=="push"){
+            int tmp; cin>>tmp;
+            q.push(tmp);
+        }
+        else if(op=="pop")
+            q.pop();
+        else if(op=="size")
+            q.size();
+        else if(op=="front")
+            q.front();
+        else if(op=="back")
+            q.back();
+        else if(op=="empty"){
+            if(q.empty())
+                cout<<"1"<<'\n';
+            else
+                cout<<"0"<<'\n';
+        }
+    }
+    
+}

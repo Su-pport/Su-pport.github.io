@@ -1,0 +1,44 @@
+#include <iostream>
+using namespace std;
+
+int farm[50][50];
+
+void search(int y, int x, int m, int n){
+    farm[y][x] = 0;
+    if(y-1>=0&&farm[y-1][x]==1)
+        search(y-1, x, m, n);
+    if(y+1<n&&farm[y+1][x]==1)
+        search(y+1, x, m, n);
+    if(x-1>=0&&farm[y][x-1]==1)
+        search(y, x-1, m, n);
+    if(x+1<m&&farm[y][x+1]==1)
+        search(y, x+1, m, n);
+}
+
+int solve(int m, int n){
+    int cnt = 0;
+    for(int i = 0; i<n; i++){
+        for(int ii = 0; ii<m; ii++){
+            if(farm[i][ii]==0) continue;
+            search(i, ii, m, n);
+            cnt++;
+        }
+    }
+    return cnt;
+}
+
+int main(){
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    cout.tie(NULL);
+    int t; cin>>t;
+    while(t--){
+        int m, n, k; cin>>m>>n>>k;
+        while(k--){
+            int x, y; cin>>x>>y;
+            farm[y][x] = 1;
+        }
+        int ans = solve(m, n);
+        cout<<ans<<'\n';
+    }
+}

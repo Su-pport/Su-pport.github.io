@@ -1,0 +1,66 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <cmath>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio;
+    cin.tie(NULL);
+    cout.tie(NULL);
+    
+    int n;
+    cin>>n;
+    long long range[8001]={0,};
+    double total = 0;
+    for(int i = 0; i<n; i++){
+        int input;
+        cin>>input;
+        range[input+4000]++;
+        total += input;
+    }
+    
+    if(round(total/n)==-0)
+        cout<<0<<'\n';
+    else
+        cout<<round(total/n)<<'\n';
+
+    int minN = (n+1)/2;
+    int mid;
+    vecotr
+    int tmp = 0;
+    int modeN = -1;
+    int mode;
+    int max = -1;
+    int min = -9999;
+    int snd = 2;
+    int fst = 0;
+    for(int i = 0; i<8002; i++){
+        if(range[i]==0)
+            continue;
+        if(min == -9999)
+            min = i-4000;
+
+        tmp+=range[i];
+        if(tmp>=minN&&fst==0){
+            fst=1;
+            mid = i-4000;
+        }
+
+        if(modeN<=range[i]){
+            modeN=range[i];
+            snd--;
+            mode = i-4000;
+        }
+        
+        n-=range[i];
+        if(n==0){
+            max = i-4000;
+            break;
+        }
+    }
+    cout<<mid<<'\n';
+    cout<<mode<<'\n';
+    cout<<max-min;
+    return 0;
+}
